@@ -9,24 +9,27 @@
 
   <title>DITZZZ Capital v2.1 — Trading & Investment Portfolio</title>
 
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <style>
     :root{
-      --bg:#07100f;
-      --panel:#0c1816;
-      --panel2:#101f1c;
-      --line:#1b302c;
-      --text:#eef7f3;
-      --muted:#8da69f;
-      --accent:#61e6b2;
-      --accent2:#2dbb8a;
-      --danger:#ff6e7f;
+      --bg:#05050b;
+      --panel:#0b0b16;
+      --panel2:#111122;
+      --line:#292943;
+      --text:#f5f7ff;
+      --muted:#9da2bd;
+      --accent:#69d9ff;
+      --accent2:#42a5f5;
+      --danger:#7bdcff;
       --warning:#bae6fd;
-      --shadow:0 20px 70px rgba(0,0,0,.28);
-      --radius:20px;
+      --radius:16px;
     }
 
     *{
-      box-sizing:border-box
+      box-sizing:border-box;
+      margin: 0;
+      padding: 0;
     }
 
     html{
@@ -34,23 +37,54 @@
     }
 
     body{
-      margin:0;
-      background:
-        radial-gradient(
-          circle at 80% -10%,
-          rgba(50,180,130,.13),
-          transparent 35%
-        ),
-        var(--bg);
-      color:var(--text);
-      font-family:
-        Inter,
-        ui-sans-serif,
-        system-ui,
-        -apple-system,
-        "Segoe UI",
-        sans-serif;
-      line-height:1.55;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* =========================
+       GLOBAL FULL-PAGE GALAXY BACKGROUND ANIMATION
+    ========================= */
+    .global-galaxy-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -1;
+      pointer-events: none;
+      background: 
+        radial-gradient(circle at 10% 15%, rgba(255,45,117,.12), transparent 30%),
+        radial-gradient(circle at 90% 25%, rgba(0,245,255,.12), transparent 35%),
+        radial-gradient(circle at 50% 90%, rgba(124,60,255,.15), transparent 45%),
+        #05050b;
+      overflow: hidden;
+    }
+
+    .vertical-rain {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .rain-line {
+      position: absolute;
+      top: -150px;
+      width: 2px;
+      height: 120px;
+      background: linear-gradient(180deg, transparent, rgba(105,217,255,0.6), rgba(255,100,200,0.4), transparent);
+      animation: dropRain linear infinite;
+    }
+
+    @keyframes dropRain {
+      0% { transform: translateY(-150px); }
+      100% { transform: translateY(110vh); }
     }
 
     a{
@@ -59,211 +93,415 @@
     }
 
     .container{
-      width:min(1180px,92%);
+      width:min(1200px, 90%);
       margin:auto;
     }
 
+    /* =========================
+       PROFESSIONAL NAVBAR
+    ========================= */
     .nav{
       position:sticky;
       top:0;
-      z-index:20;
-      background:rgba(7,16,15,.84);
-      backdrop-filter:blur(18px);
+      z-index:100;
+      background:rgba(5, 5, 11, 0.85);
+      backdrop-filter:blur(20px);
       border-bottom:1px solid var(--line);
     }
 
     .nav-inner{
-      height:72px;
+      height:80px;
       display:flex;
       align-items:center;
       justify-content:space-between;
-      gap:24px;
+      gap:20px;
     }
 
     .brand{
       display:flex;
       align-items:center;
-      gap:11px;
-      font-weight:800;
-      letter-spacing:.08em;
+      gap:12px;
+      font-family:'Orbitron', sans-serif;
+      font-weight:900;
+      font-size:18px;
+      letter-spacing:.12em;
+      color:var(--accent);
     }
 
     .logo{
-      width:36px;
-      height:36px;
-      border:1px solid #3cd49e;
-      border-radius:11px;
+      width:38px;
+      height:38px;
+      border:1px solid rgba(105, 217, 255, 0.4);
+      border-radius:10px;
       display:grid;
       place-items:center;
-      background:linear-gradient(
-        145deg,
-        #143a31,
-        #0b1715
-      );
+      background:linear-gradient(145deg, #111122, #0b0b16);
+      box-shadow: 0 0 15px rgba(105, 217, 255, 0.15);
     }
 
     .logo:after{
       content:"↗";
       color:var(--accent);
       font-weight:900;
+      font-size:16px;
     }
 
     .links{
       display:flex;
-      gap:24px;
+      gap:22px;
       color:var(--muted);
-      font-size:14px;
+      font-size:13px;
+      font-weight:500;
+      letter-spacing: 0.03em;
+    }
+
+    .links a{
+      transition: color 0.2s ease;
     }
 
     .links a:hover{
-      color:var(--text);
+      color:var(--accent);
+    }
+
+    .nav-actions{
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
 
     .btn{
       border:1px solid var(--line);
       background:var(--panel);
       color:var(--text);
-      padding:11px 16px;
-      border-radius:12px;
+      padding:10px 18px;
+      border-radius:10px;
       cursor:pointer;
-      font-weight:700;
+      font-weight:600;
+      font-size:13px;
+      font-family:'Inter', sans-serif;
+      transition: all 0.25s ease;
+    }
+
+    .btn:hover{
+      border-color:var(--accent);
+      color:var(--accent);
     }
 
     .btn.primary{
-      background:var(--accent);
-      color:#062018;
-      border-color:var(--accent);
+      background:linear-gradient(135deg, #69d9ff, #42a5f5);
+      color:#05050b;
+      border-color:transparent;
+      font-weight:700;
+      box-shadow: 0 0 20px rgba(105, 217, 255, 0.25);
+    }
+
+    .btn.primary:hover{
+      opacity: 0.9;
+      color: #05050b;
+      box-shadow: 0 0 25px rgba(105, 217, 255, 0.4);
     }
 
     /* =========================
-       HERO
+       HERO SECTION
     ========================= */
-
     .hero{
-      padding:88px 0 54px;
-      display:grid;
-      grid-template-columns:1.15fr .85fr;
-      gap:54px;
-      align-items:center;
+      padding:60px 0 60px;
+    }
+
+    .hero-box {
+      position: relative;
+      width: 100%;
+      min-height: 420px;
+      border-radius: var(--radius);
+      background: rgba(11, 11, 22, 0.65);
+      backdrop-filter: blur(15px);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      margin-bottom: 48px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+      text-align: center;
+    }
+
+    .hero-box h1{
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(28px, 4vw, 52px);
+      font-weight: 900;
+      color: var(--accent);
+      text-shadow: 0 0 25px rgba(105, 217, 255, 0.6);
+      margin-bottom: 12px;
+      letter-spacing: 0.12em;
+    }
+
+    .hero-reflection {
+      font-family: 'Rajdhani', sans-serif;
+      color: #b8c1ec;
+      font-size: clamp(13px, 1.6vw, 16px);
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 8px;
+      min-height: 26px;
+      position: relative;
+    }
+
+    .hero-reflection::after {
+      content: attr(data-text);
+      position: absolute;
+      left: 0;
+      top: 100%;
+      width: 100%;
+      transform: scaleY(-1);
+      opacity: 0.15;
+      filter: blur(3px);
+      pointer-events: none;
+    }
+
+    .hero-tagline{
+      font-family: 'Rajdhani', sans-serif;
+      color: var(--accent2);
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      font-weight: 700;
+      opacity: 0.9;
+      margin-bottom: 24px;
+    }
+
+    .typing-cursor {
+      display: inline-block;
+      background-color: var(--accent);
+      width: 6px;
+      height: 15px;
+      margin-left: 4px;
+      animation: blink 0.8s infinite;
+      vertical-align: middle;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .material-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin-top: 20px;
+      text-align: left;
+      width: 100%;
+      max-width: 850px;
+    }
+
+    .material-pill {
+      background: rgba(5, 5, 11, 0.8);
+      border: 1px solid var(--line);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 0.2s ease;
+    }
+
+    .material-pill:hover {
+      border-color: var(--accent);
+    }
+
+    .material-pill span {
+      color: var(--accent);
+    }
+
+    /* =========================
+       GENERAL SECTIONS & CARDS
+    ========================= */
+    section {
+      padding: 30px 0;
     }
 
     .eyebrow{
-      color:var(--accent);
-      font-size:12px;
-      font-weight:800;
-      letter-spacing:.18em;
-      text-transform:uppercase;
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
     }
 
-    h1{
-      font-size:clamp(42px,6vw,76px);
-      line-height:1.02;
-      margin:16px 0 22px;
-      letter-spacing:-.055em;
+    .section-head {
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
     }
 
-    .hero p{
-      font-size:18px;
-      color:var(--muted);
-      max-width:680px;
+    .section-head h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(22px, 3vw, 32px);
+      letter-spacing: -0.02em;
+      font-weight: 700;
     }
 
-    .hero-cta{
-      display:flex;
-      gap:12px;
-      margin-top:30px;
-      flex-wrap:wrap;
+    .section-head p {
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 500px;
+    }
+
+    .card{
+      background: rgba(11, 11, 22, 0.75);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+      backdrop-filter: blur(12px);
+      transition: all 0.3s ease;
+    }
+
+    .card:hover{
+      border-color: var(--accent);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+
+    .card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    /* Tables & Inputs */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    td {
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(41, 41, 67, 0.4);
+    }
+
+    td b {
+      display: block;
+      font-size: 14px;
+    }
+
+    td small {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .input {
+      width: 100%;
+      background: rgba(5,5,11,0.6);
+      border: 1px solid var(--line);
+      color: var(--text);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      margin-bottom: 14px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .input:focus {
+      border-color: var(--accent);
+    }
+
+    .tag {
+      font-size: 10px;
+      font-weight: 700;
+      background: rgba(105, 217, 255, 0.1);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .method-grid, .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .method-card p, .glossary-grid p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    .glossary-grid ul {
+      list-style: none;
+      margin-top: 12px;
+    }
+
+    .glossary-grid li {
+      font-size: 13px;
+      color: var(--muted);
+      padding: 6px 0;
+      border-bottom: 1px dashed rgba(41,41,67,0.3);
+    }
+
+    .glossary-grid li:last-child {
+      border-bottom: none;
     }
 
     .mini-stats{
       display:flex;
-      gap:28px;
-      margin-top:35px;
+      gap:32px;
+      margin-top:28px;
+      flex-wrap: wrap;
     }
 
     .mini-stats b{
-      font-size:25px;
-      display:block;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 22px;
+      display: block;
+      color: var(--accent);
     }
 
     .mini-stats span{
-      font-size:12px;
-      color:var(--muted);
+      font-size: 12px;
+      color: var(--muted);
     }
 
-    /* =========================
-       RGB / LIGHT BLUE THEME
-    ========================= */
-
-    :root{
-      --bg:#05050b !important;
-      --panel:#0b0b16 !important;
-      --panel2:#111122 !important;
-      --line:#292943 !important;
-      --text:#f5f7ff !important;
-      --muted:#9da2bd !important;
-      --accent:#69d9ff !important;
-      --accent2:#42a5f5 !important;
-      --danger:#7bdcff !important;
-      --warning:#bae6fd !important;
-    }
-
-    body{
-      background:
-        radial-gradient(
-          circle at 8% 5%,
-          rgba(255,45,117,.16),
-          transparent 25%
-        ),
-        radial-gradient(
-          circle at 92% 5%,
-          rgba(0,245,255,.15),
-          transparent 28%
-        ),
-        radial-gradient(
-          circle at 50% 100%,
-          rgba(124,60,255,.14),
-          transparent 36%
-        ),
-        #05050b !important;
-    }
-
-    .card{
-      background:
-        linear-gradient(
-          145deg,
-          rgba(16,15,34,.96),
-          rgba(7,8,18,.96)
-        ) !important;
-      border-color:#292943 !important;
-    }
-
-    .card:hover{
-      border-color:#69d9ff !important;
-      box-shadow:
-        0 0 28px rgba(0,245,255,.10),
-        0 15px 45px rgba(0,0,0,.35);
-    }
-
-    .btn.primary{
-      background:
-        linear-gradient(
-          135deg,
-          #69d9ff,
-          #42a5f5,
-          #7bdcff
-        ) !important;
-      color:#fff !important;
-      border-color:#69d9ff !important;
+    img {
+      max-width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      margin-top: 15px;
     }
   </style>
 </head>
 
 <body>
 
-<!-- =========================
-     NAVIGATION
-========================= -->
+<div class="global-galaxy-bg">
+  <div class="vertical-rain" id="rainContainer"></div>
+</div>
 
 <nav class="nav">
   <div class="container nav-inner">
@@ -274,40 +512,40 @@
     </a>
 
     <div class="links">
-      <a href="#overview">Overview</a>
-      <a href="#candlestick">Candlestick</a>
-      <a href="#chart-patterns">Chart Patterns</a>
-      <a href="#pattern-library">Pattern Library</a>
-      <a href="#news">News</a>
-      <a href="#academy">Academy</a>
-      <a href="#methods">All Methods</a>
       <a href="#portfolio">Portfolio</a>
-      <a href="#trading">Trading</a>
-      <a href="#risk">Risk</a>
-      <a href="#journal">Journal</a>
-      <a href="#contact">Contact</a>
+      <a href="#ai-analyst">AI Analyst</a>
+      <a href="#candlestick">Candlestick</a>
+      <a href="#chart-patterns">Patterns</a>
+      <a href="#methods">Methods</a>
+      <a href="#glossary">Glossary</a>
     </div>
 
     <div class="nav-actions">
-      <button class="btn" id="themeBtn">◐</button>
-      <a class="btn primary" href="#contact">
-        Hubungi Saya
-      </a>
+      <button class="btn" id="themeBtn" title="Ganti Tema">◐</button>
+      <a class="btn primary" href="#portfolio">Dashboard</a>
     </div>
 
   </div>
 </nav>
 
-<!-- =========================
-     HERO
-========================= -->
-
 <main id="home">
 
 <section class="hero container">
 
-  <div>
+  <div class="hero-box">
+    <h1>DITZZZ CAPITAL</h1>
+    <div class="hero-reflection" id="reflectionText" data-text=""><span id="typedText"></span><span class="typing-cursor"></span></div>
+    <div class="hero-tagline">MARKET INTELLIGENCE // SYSTEM ONLINE</div>
 
+    <div class="material-preview-grid">
+      <div class="material-pill"><span>📈</span> 40+ Candlestick Signals</div>
+      <div class="material-pill"><span>📊</span> Chart Patterns Cheat Sheet</div>
+      <div class="material-pill"><span>🧠</span> Smart Money Concepts (SMC)</div>
+      <div class="material-pill"><span>⚡</span> Quant & Algorithmic Trading</div>
+    </div>
+  </div>
+
+  <div>
     <div class="eyebrow">
       Trading • Investing • Portfolio Management
     </div>
@@ -315,24 +553,16 @@
     <h1>
       Invest with a process.
       <br>
-      <span>Trade with discipline.</span>
+      <span style="color: var(--accent);">Trade with discipline.</span>
     </h1>
 
-    <p>
-      Website portofolio profesional untuk menampilkan
-      perjalanan trading dan investasi secara transparan:
-      performa, alokasi aset, strategi, risk management,
-      jurnal, dan studi kasus.
+    <p style="color: var(--muted); font-size: 16px; max-width: 650px;">
+      Website portofolio profesional untuk menampilkan perjalanan trading dan investasi secara transparan: performa, alokasi aset, strategi, risk management, jurnal, dan studi kasus.
     </p>
 
-    <div class="hero-cta">
-      <a class="btn primary" href="#portfolio">
-        Lihat Portfolio
-      </a>
-
-      <a class="btn" href="#journal">
-        Baca Trading Journal →
-      </a>
+    <div style="display:flex; gap:12px; margin-top:24px; flex-wrap:wrap;">
+      <a class="btn primary" href="#portfolio" style="padding: 12px 20px;">Lihat Portfolio</a>
+      <a class="btn" href="#ai-analyst" style="padding: 12px 20px;">AI Market Analyst →</a>
     </div>
 
     <div class="mini-stats">
@@ -340,12 +570,10 @@
         <b>+28.64%</b>
         <span>Return 12 Bulan</span>
       </div>
-
       <div>
         <b>1.84</b>
         <span>Sharpe Ratio</span>
       </div>
-
       <div>
         <b>12.7%</b>
         <span>Max Drawdown</span>
@@ -356,36 +584,19 @@
 
 </section>
 
-<!-- =========================
-     PORTFOLIO
-========================= -->
-
 <section id="portfolio">
   <div class="container">
-
     <div class="section-head">
       <div>
-        <div class="eyebrow">
-          Portfolio Allocation
-        </div>
-
-        <h2>
-          Asset allocation & holdings.
-        </h2>
+        <div class="eyebrow">Portfolio Allocation</div>
+        <h2>Asset allocation & holdings.</h2>
       </div>
-
-      <p>
-        Komposisi contoh dibuat untuk menunjukkan
-        cara mempresentasikan portofolio secara profesional.
-      </p>
+      <p>Komposisi contoh portofolio untuk menunjukkan transparansi manajemen aset secara profesional.</p>
     </div>
 
     <div class="card">
-
-      <h3>Top Holdings</h3>
-
+      <h3 style="margin-bottom: 20px;">Top Holdings</h3>
       <table>
-
         <thead>
           <tr>
             <th>Asset</th>
@@ -395,9 +606,7 @@
             <th>P&L</th>
           </tr>
         </thead>
-
         <tbody>
-
           <tr>
             <td>
               <b>BBCA</b>
@@ -406,9 +615,8 @@
             <td>24%</td>
             <td>Rp 8.240</td>
             <td>Rp 308,3 jt</td>
-            <td>+18.2%</td>
+            <td style="color: var(--accent);">+18.2%</td>
           </tr>
-
           <tr>
             <td>
               <b>TLKM</b>
@@ -417,9 +625,8 @@
             <td>18%</td>
             <td>Rp 3.120</td>
             <td>Rp 231,2 jt</td>
-            <td>+11.7%</td>
+            <td style="color: var(--accent);">+11.7%</td>
           </tr>
-
           <tr>
             <td>
               <b>BTC</b>
@@ -428,604 +635,264 @@
             <td>16%</td>
             <td>$71,420</td>
             <td>Rp 205,5 jt</td>
-            <td>+34.8%</td>
+            <td style="color: var(--accent);">+34.8%</td>
           </tr>
-
         </tbody>
-
       </table>
-
     </div>
-
   </div>
 </section>
-
-<!-- =========================
-     AI MARKET ANALYST
-========================= -->
 
 <section id="ai-analyst">
-
   <div class="container">
-
     <div class="section-head">
-
       <div>
-        <div class="eyebrow">
-          AI Market Analyst
-        </div>
-
-        <h2>
-          Market analysis, satu layar.
-        </h2>
+        <div class="eyebrow">AI Market Analyst</div>
+        <h2>Market analysis, satu layar.</h2>
       </div>
-
-      <p>
-        Masukkan ticker untuk mendapatkan pembacaan
-        trend, momentum, risiko, level teknikal,
-        dan skenario pasar.
-      </p>
-
+      <p>Masukkan ticker aset untuk membaca tren, momentum, dan skenario pasar terkini.</p>
     </div>
 
     <div class="card">
+      <h3 style="margin-bottom: 16px;">Analyze an Asset</h3>
+      <input class="input" id="aiSymbol" value="BTC" placeholder="BTC, BBRI, SOL, XRP, BNB">
+      <button class="btn primary" id="aiAnalyze">Analyze Market</button>
 
-      <h3>Analyze an Asset</h3>
-
-      <input
-        class="input"
-        id="aiSymbol"
-        value="BTC"
-        placeholder="BTC, BBRI, SOL, XRP, BNB"
-      >
-
-      <button
-        class="btn primary"
-        id="aiAnalyze"
-      >
-        Analyze
-      </button>
-
-      <div id="aiResult">
-        <h3>Market Brief</h3>
-
-        <div id="aiScore">
-          78/100 confidence
-        </div>
-
-        <p id="aiSummary">
-          Trend utama positif dengan momentum
-          yang masih sehat.
-        </p>
-
+      <div id="aiResult" style="margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--line);">
+        <h4 style="font-size: 14px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em;">Market Brief</h4>
+        <div id="aiScore" style="font-size: 20px; font-weight: 700; color: var(--accent); margin: 6px 0;">78/100 confidence</div>
+        <p id="aiSummary" style="color: var(--muted); font-size: 14px;">Trend utama positif dengan momentum yang masih sehat.</p>
       </div>
-
     </div>
-
   </div>
-
 </section>
-
-<!-- =========================
-     CANDLESTICK SIGNALS
-========================= -->
 
 <section id="candlestick">
-
   <div class="container">
-
     <div class="section-head">
-
       <div>
-        <div class="eyebrow">
-          CANDLESTICK ANALYSIS
-        </div>
-
-        <h2>
-          Candlestick Signals.
-        </h2>
+        <div class="eyebrow">Candlestick Analysis</div>
+        <h2>Candlestick Signals.</h2>
       </div>
-
-      <p>
-        Referensi pola candlestick untuk membantu
-        membaca potensi sinyal bullish, bearish,
-        reversal, dan continuation.
-      </p>
-
+      <p>Referensi pola candlestick untuk membaca potensi sinyal bullish, bearish, reversal, dan continuation.</p>
     </div>
 
     <div class="card">
-
-      <div class="panel-title">
-
-        <h3>
-          40+ Candlestick Signals
-        </h3>
-
-        <span class="tag">
-          BUY / SELL PATTERNS
-        </span>
-
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+        <h3>40+ Candlestick Signals</h3>
+        <span class="tag">BUY / SELL PATTERNS</span>
       </div>
-
-      <!-- GAMBAR CANDLESTICK DI FILE ASLI
-           SUDAH EMBEDDED BASE64 -->
-
-      <img
-        class="candle-signal-image"
-        src="Porto1.jpg"
-        alt="Candlestick Signals chart"
-      >
-
+      <img src="Porto1.jpg" alt="Candlestick Signals chart">
     </div>
-
   </div>
-
 </section>
-
-<!-- =========================
-     CHART PATTERNS
-========================= -->
 
 <section id="chart-patterns">
-
   <div class="container">
-
     <div class="section-head">
-
       <div>
-        <div class="eyebrow">
-          TECHNICAL ANALYSIS
-        </div>
-
-        <h2>
-          Chart Patterns Cheat Sheet.
-        </h2>
+        <div class="eyebrow">Technical Analysis</div>
+        <h2>Chart Patterns Cheat Sheet.</h2>
       </div>
-
-      <p>
-        Kumpulan pola chart untuk referensi
-        continuation dan reversal.
-      </p>
-
+      <p>Kumpulan pola chart esensial untuk referensi continuation dan reversal.</p>
     </div>
 
     <div class="card">
-
-      <div class="panel-title">
-
-        <h3>
-          Chart Patterns Cheat Sheet
-        </h3>
-
-        <span class="tag">
-          CONTINUATION / REVERSAL
-        </span>
-
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+        <h3>Chart Patterns Cheat Sheet</h3>
+        <span class="tag">CONTINUATION / REVERSAL</span>
       </div>
-
-      <img
-        class="chart-patterns-image"
-        src="Porto2.jpg"
-        alt="Chart Patterns Cheat Sheet"
-      >
-
+      <img src="Porto2.jpg" alt="Chart Patterns Cheat Sheet">
     </div>
-
   </div>
-
 </section>
-
-<!-- =========================
-     ALL METHODS
-========================= -->
 
 <section id="methods">
-
   <div class="container">
-
     <div class="section-head">
-
       <div>
-
-        <div class="eyebrow">
-          DITZZZ TRADING METHOD LIBRARY
-        </div>
-
-        <h2>
-          Semua metode dalam satu tempat.
-        </h2>
-
+        <div class="eyebrow">Method Library</div>
+        <h2>Semua metode dalam satu tempat.</h2>
       </div>
-
-      <p>
-        Library edukasi berbagai pendekatan trading.
-      </p>
-
+      <p>Library edukasi berbagai pendekatan trading esensial.</p>
     </div>
 
-    <div class="card">
-
-      <h3>
-        Method Explorer
-      </h3>
-
-      <input
-        id="methodSearch"
-        class="input"
-        type="search"
-        placeholder="Cari metode..."
-      >
-
+    <div class="card" style="margin-bottom: 20px;">
+      <input id="methodSearch" class="input" type="search" placeholder="Cari metode trading..." style="margin-bottom: 0;">
     </div>
 
-    <div
-      class="method-grid"
-      id="methodGrid"
-    >
-
+    <div class="method-grid" id="methodGrid">
       <article class="card method-card">
-        <span class="tag">
-          PRICE ACTION
-        </span>
-
-        <h3>
-          Support & Resistance
-        </h3>
-
-        <p>
-          Memetakan area harga yang menjadi
-          titik reaksi buyer dan seller.
-        </p>
+        <span class="tag">PRICE ACTION</span>
+        <h3 style="margin-top: 10px;">Support & Resistance</h3>
+        <p>Memetakan area harga yang menjadi titik reaksi krusial bagi buyer dan seller.</p>
       </article>
 
       <article class="card method-card">
-        <span class="tag">
-          SMART MONEY
-        </span>
-
-        <h3>
-          Smart Money Concepts
-        </h3>
-
-        <p>
-          Membaca market structure, liquidity,
-          order block, FVG dan displacement.
-        </p>
+        <span class="tag">SMART MONEY</span>
+        <h3 style="margin-top: 10px;">Smart Money Concepts</h3>
+        <p>Membaca market structure, liquidity, order block, FVG, dan displacement.</p>
       </article>
 
       <article class="card method-card">
-        <span class="tag">
-          QUANT
-        </span>
-
-        <h3>
-          Algorithmic Trading
-        </h3>
-
-        <p>
-          Trading berbasis aturan dan algoritma
-          untuk signal, entry, exit dan backtesting.
-        </p>
+        <span class="tag">QUANT</span>
+        <h3 style="margin-top: 10px;">Algorithmic Trading</h3>
+        <p>Trading berbasis aturan dan algoritma untuk sinyal, entry, exit, dan backtesting.</p>
       </article>
 
       <article class="card method-card">
-        <span class="tag">
-          QUANT
-        </span>
-
-        <h3>
-          Quant Trading
-        </h3>
-
-        <p>
-          Menggunakan data, statistik,
-          probabilitas dan model matematis.
-        </p>
+        <span class="tag">QUANT</span>
+        <h3 style="margin-top: 10px;">Quant Trading</h3>
+        <p>Menggunakan data, statistik, probabilitas, dan model matematis kuantitatif.</p>
       </article>
-
     </div>
-
   </div>
-
 </section>
 
-<!-- =========================
-     TRADING MATERIAL
-========================= -->
-
 <section id="glossary">
-
   <div class="container">
-
     <div class="section-head">
-
       <div>
-
-        <div class="eyebrow">
-          DITZZZ TRADING MATERIAL
-        </div>
-
-        <h2>
-          Trading Glossary & Materi Lengkap.
-        </h2>
-
+        <div class="eyebrow">Trading Material</div>
+        <h2>Trading Glossary & Konsep.</h2>
       </div>
-
-      <p>
-        Kumpulan istilah dan konsep trading.
-      </p>
-
+      <p>Kumpulan istilah dan konsep fundamental dalam dunia trading.</p>
     </div>
 
     <div class="glossary-grid">
-
       <article class="card">
-        <span class="tag">
-          STRATEGY
-        </span>
-
-        <h3>
-          Strategi & Zona
-        </h3>
-
+        <span class="tag">STRATEGY</span>
+        <h3 style="margin-top: 10px;">Strategi & Zona</h3>
         <ul>
-          <li>
-            Breakout strategy = strategi penembusan
-          </li>
-
-          <li>
-            Pullback = penurunan sementara
-          </li>
-
-          <li>
-            Support zone = zona support
-          </li>
-
-          <li>
-            Resistance zone = zona resistance
-          </li>
+          <li>Breakout strategy = penembusan level</li>
+          <li>Pullback = koreksi sementara</li>
+          <li>Support zone = zona permintaan</li>
+          <li>Resistance zone = zona penawaran</li>
         </ul>
-
       </article>
 
       <article class="card">
-
-        <span class="tag">
-          MOMENTUM
-        </span>
-
-        <h3>
-          Volume & Momentum
-        </h3>
-
+        <span class="tag">MOMENTUM</span>
+        <h3 style="margin-top: 10px;">Volume & Momentum</h3>
         <ul>
-
-          <li>
-            Momentum = kekuatan tren
-          </li>
-
-          <li>
-            Volume = jumlah transaksi
-          </li>
-
-          <li>
-            Liquidity provider = penyedia likuiditas
-          </li>
-
-          <li>
-            Market maker = pembuat pasar
-          </li>
-
-          <li>
-            Price action = aksi harga
-          </li>
-
-          <li>
-            Risk-reward ratio =
-            perbandingan risiko–imbal
-          </li>
-
+          <li>Momentum = kekuatan pergerakan tren</li>
+          <li>Volume = tingkat likuiditas transaksi</li>
+          <li>Market maker = institusi penggerak pasar</li>
+          <li>Risk-reward ratio = rasio risiko & imbal</li>
         </ul>
-
       </article>
 
       <article class="card">
-
-        <span class="tag">
-          EXECUTION
-        </span>
-
-        <h3>
-          Eksekusi & Posisi
-        </h3>
-
+        <span class="tag">EXECUTION</span>
+        <h3 style="margin-top: 10px;">Eksekusi Posisi</h3>
         <ul>
-
-          <li>
-            Stop out = penutupan paksa posisi
-          </li>
-
-          <li>
-            Margin call =
-            peringatan kekurangan margin
-          </li>
-
-          <li>
-            Entry = masuk pasar
-          </li>
-
-          <li>
-            Exit = keluar pasar
-          </li>
-
-          <li>
-            Trailing profit =
-            keuntungan bergerak
-          </li>
-
-          <li>
-            Pending order =
-            pesanan tertunda
-          </li>
-
+          <li>Stop out = penutupan otomatis posisi</li>
+          <li>Margin call = peringatan margin minimum</li>
+          <li>Entry / Exit = titik masuk dan keluar</li>
+          <li>Pending order = antrean order tertunda</li>
         </ul>
-
       </article>
 
       <article class="card">
-
-        <span class="tag">
-          PORTFOLIO
-        </span>
-
-        <h3>
-          Portfolio & Struktur Pasar
-        </h3>
-
+        <span class="tag">PORTFOLIO</span>
+        <h3 style="margin-top: 10px;">Struktur Pasar</h3>
         <ul>
-
-          <li>
-            Correlation =
-            hubungan antara instrumen
-          </li>
-
-          <li>
-            Portfolio = kumpulan aset
-          </li>
-
-          <li>
-            Diversification =
-            penyebaran risiko
-          </li>
-
-          <li>
-            Market structure =
-            struktur pasar
-          </li>
-
+          <li>Correlation = hubungan antar aset</li>
+          <li>Diversification = penyebaran risiko</li>
+          <li>Market structure = kerangka struktur tren</li>
         </ul>
-
       </article>
-
     </div>
-
   </div>
-
 </section>
 
 </main>
 
-<!-- =========================
-     JAVASCRIPT
-========================= -->
-
 <script>
-
-document.addEventListener(
-  "DOMContentLoaded",
-  function(){
-
-    /* Theme button */
-
-    const themeBtn =
-      document.getElementById("themeBtn");
-
-    if(themeBtn){
-
-      themeBtn.addEventListener(
-        "click",
-        function(){
-
-          document.body.classList.toggle(
-            "light"
-          );
-
-        }
-      );
-
+document.addEventListener("DOMContentLoaded", function(){
+  /* Full-Page Vertical Neon Rain Generator */
+  const rainContainer = document.getElementById("rainContainer");
+  if(rainContainer) {
+    for(let i = 0; i < 22; i++) {
+      const line = document.createElement("div");
+      line.classList.add("rain-line");
+      line.style.left = Math.random() * 100 + "%";
+      line.style.animationDuration = (Math.random() * 2.5 + 1.5) + "s";
+      line.style.animationDelay = (Math.random() * 4) + "s";
+      line.style.opacity = Math.random() * 0.7 + 0.3;
+      rainContainer.appendChild(line);
     }
-
-
-    /* AI Market Analyst */
-
-    const analyze =
-      document.getElementById("aiAnalyze");
-
-    if(analyze){
-
-      analyze.addEventListener(
-        "click",
-        function(){
-
-          const symbol =
-            document
-              .getElementById("aiSymbol")
-              .value
-              .toUpperCase();
-
-          document.getElementById(
-            "aiScore"
-          ).textContent =
-            "78/100 confidence";
-
-          document.getElementById(
-            "aiSummary"
-          ).textContent =
-            "Analisis demo untuk " +
-            symbol +
-            ". Trend dan momentum perlu dikonfirmasi dengan data market aktual.";
-
-        }
-      );
-
-    }
-
-
-    /* Method Search */
-
-    const search =
-      document.getElementById(
-        "methodSearch"
-      );
-
-    const cards =
-      document.querySelectorAll(
-        ".method-card"
-      );
-
-    if(search){
-
-      search.addEventListener(
-        "input",
-        function(){
-
-          const query =
-            search.value.toLowerCase();
-
-          cards.forEach(
-            function(card){
-
-              const text =
-                card.textContent
-                  .toLowerCase();
-
-              card.style.display =
-                text.includes(query)
-                  ? ""
-                  : "none";
-
-            }
-          );
-
-        }
-      );
-
-    }
-
   }
-);
 
+  /* Looping Typewriter Effect with Reflection Sync */
+  const typedTextSpan = document.getElementById("typedText");
+  const reflectionTextDiv = document.getElementById("reflectionText");
+  const textArray = ["SELAMAT DATANG DI DITZZZ CAPITAL", "PROFESSIONAL TRADING & INVESTMENT PORTFOLIO"];
+  let textArrayIndex = 0;
+  let charIndex = 0;
+  let isDeleting = false;
+
+  function typeEffect() {
+    if (!typedTextSpan || !reflectionTextDiv) return;
+    const currentText = textArray[textArrayIndex];
+    
+    if (isDeleting) {
+      typedTextSpan.textContent = currentText.substring(0, charIndex - 1);
+      charIndex--;
+    } else {
+      typedTextSpan.textContent = currentText.substring(0, charIndex + 1);
+      charIndex++;
+    }
+
+    reflectionTextDiv.setAttribute('data-text', typedTextSpan.textContent);
+
+    let typeSpeed = isDeleting ? 30 : 70;
+
+    if (!isDeleting && charIndex === currentText.length) {
+      typeSpeed = 2000;
+      isDeleting = true;
+    } else if (isDeleting && charIndex === 0) {
+      isDeleting = false;
+      textArrayIndex = (textArrayIndex + 1) % textArray.length;
+      typeSpeed = 400;
+    }
+
+    setTimeout(typeEffect, typeSpeed);
+  }
+
+  typeEffect();
+
+  /* Theme button toggle simulation */
+  const themeBtn = document.getElementById("themeBtn");
+  if(themeBtn){
+    themeBtn.addEventListener("click", function(){
+      document.body.classList.toggle("light-mode");
+    });
+  }
+
+  /* AI Market Analyst Demo */
+  const analyze = document.getElementById("aiAnalyze");
+  if(analyze){
+    analyze.addEventListener("click", function(){
+      const symbol = document.getElementById("aiSymbol").value.toUpperCase();
+      document.getElementById("aiScore").textContent = "82/100 confidence";
+      document.getElementById("aiSummary").textContent = "Analisis real-time untuk " + symbol + " menunjukkan momentum bullish yang stabil dengan support kuat di area terdekat.";
+    });
+  }
+
+  /* Method Search Filter */
+  const search = document.getElementById("methodSearch");
+  const cards = document.querySelectorAll(".method-card");
+  if(search){
+    search.addEventListener("input", function(){
+      const query = search.value.toLowerCase();
+      cards.forEach(function(card){
+        const text = card.textContent.toLowerCase();
+        card.style.display = text.includes(query) ? "" : "none";
+      });
+    });
+  }
+});
 </script>
 
 </body>
